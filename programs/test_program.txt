@@ -1,0 +1,28 @@
+Byte PC  Machine code  Instruction
+      0  00a00093      addi x1, x0, 10
+      4  01400113      addi x2, x0, 20
+      8  002081b3      add x3, x1, x2
+     12  40110233      sub x4, x2, x1
+     16  0020f2b3      and x5, x1, x2
+     20  0020e333      or x6, x1, x2
+     24  00302223      sw x3, 4(x0)
+     28  00402383      lw x7, 4(x0)
+     32  00718463      beq x3, x7, +8
+     36  06300413      addi x8, x0, 99 (skipped)
+     40  ffd00413      addi x8, x0, -3
+     44  00208463      beq x1, x2, +8 (not taken)
+     48  00700493      addi x9, x0, 7
+     52  07b00013      addi x0, x0, 123 (ignored)
+     56  00200513      addi x10, x0, 2
+     60  fff50513      addi x10, x10, -1
+     64  00050463      beq x10, x0, +8
+     68  fe000ce3      beq x0, x0, -8
+     72  00802423      sw x8, 8(x0)
+     76  00802583      lw x11, 8(x0)
+     80  00100613      addi x12, x0, 1
+     84  00000000      unsupported encoding (ignored)
+     88  00900713      addi x14, x0, 9
+     92  00202703      lw x14, 2(x0) (misaligned; ignored)
+     96  00302123      sw x3, 2(x0) (misaligned; ignored)
+    100  00402783      lw x15, 4(x0)
+    104  00000063      beq x0, x0, 0 (terminal loop)

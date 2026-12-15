@@ -13,9 +13,29 @@ The processor fetches, decodes and executes an instruction within one clock cycl
 | S | SW |
 | B | BEQ |
 
+See [datapath diagram](docs/architecture.md).
+
+## RTL modules
+
+| File | Function |
+|---|---|
+| riscv_top.v | Integrates the datapath and control |
+| program_counter.v | Stores current instruction address |
+| pc_plus4.v | Computes sequential address |
+| instruction_memory.v | Asynchronous instruction fetch |
+| register_file.v | Register reads and writes |
+| immediate_generator.v | Immediate extraction and sign extension |
+| control_unit.v | Opcode decoding |
+| alu_control.v | ALU operation selection |
+| alu.v | Arithmetic and logical operations |
+| data_memory.v | Word loads and stores |
+| adder.v | Branch target calculation |
+| branch_logic.v | Branch decision |
+| multiplexers.v | Datapath selection |
+
 ## Functional verification
 
-Recorded Vivado behavioral simulation: **28 cycles, 53 checks, 0 errors**. This is directed testing, not full RV32I compliance or exhaustive verification.
+The self-checking testbench `testbench/tb_riscv.v` checks PC updates, register values, memory values, taken/not-taken branches, backward branches, x0 protection and invalid accesses. Recorded Vivado behavioral simulation: **28 cycles, 53 checks, 0 errors**. This is a directed test, not full RV32I compliance or exhaustive verification.
 
 ## FPGA implementation
 
@@ -35,8 +55,27 @@ Target: `xc7a35tcsg324-1`, Vivado 2024.1, 20 ns clock constraint.
 
 Initial synthesis at 100 MHz on `xc7a35tcpg236-1` had WNS -4.282 ns and insufficient I/O capacity. The revised target package and 50 MHz constraint yielded synthesis WNS +5.718 ns and post-route WNS +2.362 ns. This is a relaxed timing target and package change, not an RTL speed optimization.
 
+## Reproduce with Vivado
+
+From a terminal with Vivado 2024.1 available, run from the repository root:
+
+```sh
+vivado -mode batch -source build_project.tcl
+```
+
+The script creates `build/`, imports the RTL, memory file, testbench and timing constraint, runs behavioral simulation, synthesis and routing, and exports fresh reports. It does not generate a bitstream. The initial scripted implementation reproduced the recorded post-route results; the corrected simulation launch sequence was separately retested and passed. The entire corrected script has not been rerun end-to-end. Tool versions and implementation settings may affect results.
+
+## Repository structure
+
+- `rtl/`: Verilog modules
+- `testbench/`: directed self-checking simulation
+- `programs/`: memory initialization and assembly listing
+- `constraints/`: clock constraint
+- `docs/`: datapath documentation
+- `build_project.tcl`: project recreation script
+
+The historical reports and exported schematic/device images are pending transfer from the verified local archive.
+
 ## Limitations
 
 This is an RV32I subset, not a complete RISC-V core. There is no pipeline, exception handling or peripheral subsystem. Internal timing constraints were met, but external I/O timing is not fully constrained. Board pin assignments, I/O standards and configuration voltage are unspecified; DRC warnings remain. No bitstream or physical FPGA deployment was performed.
-
-Project source and supporting files are pending upload.
