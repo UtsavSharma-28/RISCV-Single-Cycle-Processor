@@ -13,7 +13,7 @@ The processor fetches, decodes and executes an instruction within one clock cycl
 | S | SW |
 | B | BEQ |
 
-See [datapath diagram](docs/architecture.md).
+See [datapath diagram](docs/architecture.md) and [RTL schematic](docs/RTL_Schematic.svg).
 
 ## RTL modules
 
@@ -55,6 +55,10 @@ Target: `xc7a35tcsg324-1`, Vivado 2024.1, 20 ns clock constraint.
 
 Initial synthesis at 100 MHz on `xc7a35tcpg236-1` had WNS -4.282 ns and insufficient I/O capacity. The revised target package and 50 MHz constraint yielded synthesis WNS +5.718 ns and post-route WNS +2.362 ns. This is a relaxed timing target and package change, not an RTL speed optimization.
 
+![Implemented FPGA device layout](docs/FPGA_Implementation.png)
+
+See [reports](results/README.md) for the recorded runs.
+
 ## Reproduce with Vivado
 
 From a terminal with Vivado 2024.1 available, run from the repository root:
@@ -71,10 +75,9 @@ The script creates `build/`, imports the RTL, memory file, testbench and timing 
 - `testbench/`: directed self-checking simulation
 - `programs/`: memory initialization and assembly listing
 - `constraints/`: clock constraint
-- `docs/`: datapath documentation
+- `docs/`: architecture and implementation visuals
+- `results/`: recorded synthesis and implementation reports
 - `build_project.tcl`: project recreation script
-
-The historical reports and exported schematic/device images are pending transfer from the verified local archive.
 
 ## Limitations
 
